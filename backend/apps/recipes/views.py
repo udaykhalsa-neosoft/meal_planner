@@ -1,7 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, AllowAny
 from apps.recipes.models import Recipe, RecipeTag, RecipeIngredient
 from apps.recipes.serializers import RecipeSerializer, RecipeCreateSerializer, RecipeTagSerializer, RecipeIngredientSerializer
 from django.db.models import Q
@@ -162,3 +162,22 @@ class IngredientSuggestionView(APIView):
             'message': 'Ingredient suggestions retrieved',
             'data': suggestions
         }, status=status.HTTP_200_OK)
+
+class RecipeShareView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, uuid):
+        try:
+            recipe = Recipe.objects.get(share_token=uuid)
+            serializer = RecipeSerializer(recipe)
+            return Response({
+                'success': True,
+                'message': 'Shared recipe retrieved',
+                'data': serializer.data
+            }, status=status.HTTP_200_OK)
+        except Recipe.DoesNotExist:
+            return Response({
+                'success': False,
+                'message': 'Recipe not found',
+                'data': None
+            }, status=status.HTTP_404_NOT_FOUND)

@@ -18,7 +18,7 @@ class RecipeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Recipe
         fields = [
-            'id', 'user', 'name', 'instructions', 'prep_time_minutes',
+            'id', 'user', 'name', 'share_token', 'instructions', 'prep_time_minutes',
             'calories', 'protein_g', 'carbs_g', 'fat_g', 'is_public',
             'ingredients', 'tags', 'created_at'
         ]

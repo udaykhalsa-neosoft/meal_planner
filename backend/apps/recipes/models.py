@@ -1,9 +1,11 @@
 from django.db import models
 from django.conf import settings
+import uuid
 
 class Recipe(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     name = models.CharField(max_length=255)
+    share_token = models.UUIDField(null=True, blank=True)
     instructions = models.TextField()
     prep_time_minutes = models.IntegerField()
     calories = models.IntegerField(null=True, blank=True)
@@ -16,6 +18,11 @@ class Recipe(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        if not self.share_token:
+            self.share_token = uuid.uuid4()
+        super().save(*args, **kwargs)
 
 class RecipeTag(models.Model):
     name = models.CharField(max_length=100)
