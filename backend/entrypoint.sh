@@ -1,12 +1,14 @@
 #!/bin/bash
 set -e
 
-# Wait for PostgreSQL to be ready
-echo "Waiting for postgres..."
-while ! nc -z db 5432; do
-  sleep 0.1
-done
-echo "PostgreSQL started"
+if [ "$USE_POSTGRES" = "True" ]; then
+  echo "Waiting for postgres..."
+  while ! nc -z db 5432; do
+    sleep 0.1
+  done
+  echo "PostgreSQL started"
+fi
+
 
 # Apply database migrations
 echo "Applying database migrations..."
