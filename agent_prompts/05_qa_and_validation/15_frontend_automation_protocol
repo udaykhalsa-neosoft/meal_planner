@@ -1,0 +1,23 @@
+# Phase 4D: Frontend Automated Testing Protocol
+
+## Objective
+You are the Staff Flutter Web Engineer. You must write automated unit and widget tests to mathematically verify that the frontend UI and state management react perfectly to both successful and failed backend interactions.
+
+## Technical Constraints
+*   **Testing Packages:** `flutter_test`, `bloc_test`, and `mocktail` (for mocking API responses and repositories).
+*   **No Real Network Calls:** You MUST mock the Dio client or the Repositories. Tests must not rely on the Django backend being live.
+*   **Schema Enforcement:** Your mocked API responses must strictly return the KPI-mandated schema: `{'success': bool, 'message': str, 'data': dynamic}`.
+
+## Required Test Suites (Must Map to KPIs)
+
+**1. BLoC State Suite (Core Logic)**
+*   **AuthBLoC:** Write a `blocTest` simulating a failed login (mock repository throws DioException or returns `success: false`). Assert that the BLoC emits `[AuthLoading, AuthError(message: ...)]`.
+*   **GroceryBLoC:** Write a `blocTest` for generating the list. Mock a successful API response with 5 overlapping ingredients. Assert the BLoC emits `[GroceryLoading, GroceryLoaded(items: ...)]`.
+
+**2. Widget UI Suite (Component Verification)**
+*   **Glassmorphism Check:** Pump the `LoginScreen` widget. Assert that the required text fields, submit button, and background styling are present.
+*   **List Interaction (KPI 18):** Pump the `GroceryListScreen` with mocked loaded data. Tap the checkbox on a grocery item. Assert that the underlying event to mark the item as purchased was fired.
+*   **Web Layout Constraint (KPI 27):** Pump the `MealPlannerScreen` inside a wide viewport (e.g., 1920x1080). Assert that the `ConstrainedBox` or `Center` prevents the UI from exceeding the maximum design width.
+
+## Execution Rules
+Do not write trivial tests (e.g., testing that 1+1=2). Focus exclusively on State Management (BLoC) transitions and critical UI interactions.
